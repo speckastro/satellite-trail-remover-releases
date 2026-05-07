@@ -53,7 +53,20 @@ This is only required on the first launch.
 - Approximately 500 MB free disk space
 
 Everything needed to run the app is bundled in the installer — no
-separate framework or runtime install required.
+separate framework or runtime install required. You'll also need a
+detection model; see below.
+
+## Detection models
+
+The app uses an ONNX detection model that you download separately
+from the [Releases](https://github.com/speckastro/satellite-trail-remover-releases/releases)
+page and select on first launch.
+
+Only one model is currently published: `c11-f7-mono-*.onnx`,
+trained on data from a Celestron EdgeHD 11" with the 0.7x reducer
+and a mono camera. This is an early, target-specific model — it may
+not work well on imagery from other optical trains or on color
+cameras.
 
 ## License
 
