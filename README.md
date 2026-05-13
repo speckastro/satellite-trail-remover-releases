@@ -15,6 +15,10 @@ data is preserved alongside, so a pass is fully reversible.
 - GPU-accelerated detection across a full session in a single pass.
 - Live threshold preview — adjust sensitivity per frame and see the
   result instantly before committing.
+- Manual mask touch-up — paint, erase, or draw straight-line masks
+  per frame with full undo when detection misses a trail or has a
+  false detection that can't be fixed via a threshold adjustment;
+  edits persist with the file and stay reversible.
 - In-place FITS / XISF edits, fully reversible (the original frame
   is preserved alongside).
 - Auto-update on each new release.
