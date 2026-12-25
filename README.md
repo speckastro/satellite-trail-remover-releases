@@ -82,7 +82,7 @@ stored as 32-bit float.
 
 ## License
 
-Copyright © 2026 Speck Astro. All rights reserved.
+Copyright © 2026 Speck Astro LLC. All rights reserved.
 
 Speck Astro Satellite Trail Remover is proprietary software — see
 [LICENSE](LICENSE).
