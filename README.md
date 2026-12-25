@@ -1,76 +1,84 @@
 # Speck Astro Satellite Trail Remover
 
-Detect and remove satellite trails from astrophotography light frames
-before stacking.
+Find and remove satellite trails from astrophotography light frames
+before you stack them.
 
-Each frame in your session is scanned for satellite trails, the
-affected pixels are flagged in place, and your existing FITS / XISF
-files are updated so your stacking software (PixInsight WBPP, Astro
-Pixel Processor, Siril, etc.) integrates around them automatically —
-no manual masking, no per-frame rejection tuning. The original frame
-data is preserved alongside, so a pass is fully reversible.
+The app searches each frame in a folder for trails of satellites and
+aircraft and shows you a mask of what it found. When you click
+**Remove Trails**, it replaces the masked pixels with a value that your
+stacking software (PixInsight WBPP, Astro Pixel Processor, Siril, etc.)
+can reject. The original frame is kept, so nothing is lost.
 
 ## Features
 
-- GPU-accelerated detection across a full session in a single pass.
-- Live threshold preview — adjust sensitivity per frame and see the
-  result instantly before committing.
-- Manual mask touch-up — paint, erase, or draw straight-line masks
-  per frame with full undo when detection misses a trail or has a
-  false detection that can't be fixed via a threshold adjustment;
-  edits persist with the file and stay reversible.
-- In-place FITS / XISF edits, fully reversible (the original frame
-  is preserved alongside).
-- Auto-update on each new release.
+- **Fast on an ordinary processor.** You don't need a graphics card or
+  a model file.
+- **Mono and color frames**, in FITS and XISF format.
+- **Finds more than plain straight trails:** faint trails, trails close
+  beside each other, and the flashes of blinking satellites and
+  aircraft. An option also looks for the short trails of slow
+  satellites on exposures of up to 15 seconds.
+- **Masks that fit.** They cover the glow of bright trails and follow
+  trails that bend.
+- **Live threshold.** Raise it to hide the faintest trails, for one
+  frame or for all of them. The change shows right away.
+- **Mask editing.** Paint, erase or draw straight lines, with full
+  undo, where detection missed a trail or marked something else. Your
+  edits are saved in the file when you remove the trails.
+- **Originals are kept,** both inside the cleaned file and as a `.bak`
+  file beside it.
+- **Update notices.** The app tells you when a new version is out. On
+  Windows it can download and start the installer for you. On macOS and
+  Linux it opens the download page.
 
 ## Download
 
-The latest installer is on the
+Installers for Windows, macOS and Linux are on the
 [Releases](https://github.com/speckastro/satellite-trail-remover-releases/releases)
-page.
+page, together with the notes for each version. Releases are marked as
+prereleases until version 1.0.
 
-On Windows, SmartScreen will warn that the installer is from an
-unknown publisher; click **More info → Run anyway**.
+**Windows:** the installer is not signed, so SmartScreen may warn that
+it is from an unknown publisher. Click **More info → Run anyway**.
 
-On macOS, the app is not signed by an identified developer, so the
-first launch attempt will be blocked. To allow it:
+**macOS:** the app is not notarized, so macOS blocks the first launch.
+You only need to do this once:
 
-1. Try to open the app — the launch will fail.
-2. Open **System Settings → Privacy & Security** and scroll to the
-   **Security** section.
-3. Click **Open Anyway** next to the message about the blocked app,
-   then confirm with your admin password.
+1. Open the app, then click **Done** on the warning.
+2. Go to **System Settings → Privacy & Security** and find the message
+   about the blocked app.
+3. Click **Open Anyway** and confirm on the dialog that follows.
 
-This is only required on the first launch.
+**Linux:** make the AppImage executable
+(`chmod +x Satellite-Trail-Remover-*.AppImage`), then run it.
 
 ## System requirements
 
-**Windows**
+- **Windows:** Windows 10 or later, 64-bit
+- **macOS:** macOS 14 or later, on an Apple Silicon Mac
+- **Linux:** Ubuntu 24.04, Debian 13, or newer, 64-bit Intel or AMD
 
-- Windows 10 or 11, 64-bit
-- NVIDIA GPU, current NVIDIA driver
-- Approximately 2 GB free disk space
+Everything the app needs is in the installer. Leave free disk space for
+your frames: with its backup, a cleaned frame takes about three times
+the space of the original, or more if you choose a clip value that is
+stored as 32-bit float.
 
-**macOS**
+## Tips
 
-- Apple Silicon Mac running macOS Tahoe
-- Approximately 500 MB free disk space
+- Use linear (unstretched) frames.
+- Put all the frames of a night in one folder. With several exposures
+  of the same target, filter and exposure time, detection is more
+  reliable.
+- The **Clip** setting chooses the value written over a trail: zero,
+  NaN, or a very low or very high number. If trails still show in your
+  stack, try another value, or check your stacking software's rejection
+  settings.
 
-Everything needed to run the app is bundled in the installer — no
-separate framework or runtime install required. You'll also need a
-detection model; see below.
+## Known limitations
 
-## Detection models
-
-The app uses an ONNX detection model that you download separately
-from the [Releases](https://github.com/speckastro/satellite-trail-remover-releases/releases)
-page and select on first launch.
-
-Only one model is currently published: `c11-f7-mono-*.onnx`,
-trained on data from a Celestron EdgeHD 11" with the 0.7x reducer
-and a mono camera. This is an early, target-specific model — it may
-not work well on imagery from other optical trains or on color
-cameras.
+- Very faint and very short trails can be missed.
+- In extremely crowded star fields, a row of stars can be marked by
+  mistake.
 
 ## License
 
