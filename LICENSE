@@ -1,5 +1,25 @@
+Speck Astro Satellite Trail Remover: License
+
 Copyright (c) 2026 Speck Astro LLC. All rights reserved.
 
-This software is proprietary and confidential. No part of this software may be
-reproduced, distributed, modified, or used in any form without prior written
-permission from Speck Astro LLC.
+1. Use. You may install and use this software on any number of your own
+computers, for personal, non-commercial use only. The images you process with
+it remain yours, to use as you like.
+
+2. Limits. Without written permission from Speck Astro LLC, you may not use
+this software commercially, redistribute, sell, rent or modify it, or reverse
+engineer it, except where the law or section 3 allows it.
+
+3. Third-party components. This software includes components from others,
+listed with their licenses in THIRD_PARTY_LICENSES.txt. Those licenses apply
+to those components, and nothing here limits the rights they give you. In
+particular, you may modify and replace the Qt libraries, and reverse engineer
+this software to debug those changes.
+
+4. No warranty. This software is provided "as is", without warranty of any
+kind, express or implied, including the warranties of merchantability, fitness
+for a particular purpose and noninfringement.
+
+5. Liability. To the extent the law allows, Speck Astro LLC is not liable for
+any damages arising from the use of this software, including lost or damaged
+data.
